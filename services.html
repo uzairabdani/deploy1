@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | EliteAuto Premium Dealership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #e94560;
+            --accent: #0f3460;
+            --light: #f8f9fa;
+            --dark: #16213e;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+            background-image: url('https://images.unsplash.com/photo-1535732820275-9ffd998cac22?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .content-overlay {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn:hover {
+            background: #d43f57;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+            transition: var(--transition);
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .action-btn:hover {
+            color: var(--secondary);
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            z-index: 1002;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(to right, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb li {
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb li:not(:last-child):after {
+            content: '/';
+            margin-left: 20px;
+            color: var(--secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-group h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--light);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Services Grid */
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-actions {
+            opacity: 1;
+        }
+
+        .service-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .service-action-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .service-details {
+            padding: 25px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-price {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .service-spec {
+            display: flex;
+            align-items: center;
+        }
+
+        .service-spec i {
+            margin-right: 8px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--light);
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .testimonial-text:before {
+            position: absolute;
+            left: 0;
+            top: -15px;
+            font-size: 60px;
+            color: var(--secondary);
+            font-family: Arial, sans-serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            padding: 70px 30px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+            z-index: 1002;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 26px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .mobile-nav-close:hover {
+            color: var(--secondary);
+            background: rgba(0, 0, 0, 0.05);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            margin-top: 40px;
+            z-index: 1003;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 20px;
+        }
+
+        .mobile-nav-menu a {
+            font-weight: 600;
+            font-size: 20px;
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .mobile-nav-menu a:hover {
+            color: var(--secondary);
+            padding-left: 15px;
+        }
+
+        .mobile-nav-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1001;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            gap: 10px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Sort Select */
+        .sort-select {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 5px;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn:hover, .view-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Price Range */
+        .price-range {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                background: var(--secondary);
+                color: white;
+                border-radius: 5px;
+                margin-left: 0;
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .services-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .header-actions {
+                position: relative;
+                z-index: 1002;
+            }
+
+            .action-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .badge {
+                width: 16px;
+                height: 16px;
+                font-size: 9px;
+            }
+
+            .page-header {
+                padding: 130px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 24px;
+            }
+            
+            .logo i {
+                font-size: 28px;
+            }
+            
+            .service-card {
+                margin: 0 10px;
+            }
+            
+            .mobile-nav {
+                width: 280px;
+            }
+            
+            .header-container {
+                padding: 12px 0;
+            }
+            
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .breadcrumb {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .breadcrumb li:after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-car-side"></i>
+                EliteAuto
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="financing.html">Financing</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="action-btn search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="action-btn wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge">2</span>
+                </button>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html">Inventory</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+            <li><a href="financing.html">Financing</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <button class="action-btn">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+        </div>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Premium Services</h1>
+            <ul class="breadcrumb">
+                
+            </ul>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content-overlay">
+        <!-- Filters Section -->
+        <section class="container">
+            <div class="filters">
+                <h2 style="margin-bottom: 30px; text-align: center;">Find Your Perfect Service</h2>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <h3><i class="fas fa-cog"></i> Service Type</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">Maintenance</button>
+                            <button class="filter-btn">Repair</button>
+                            <button class="filter-btn">Detailing</button>
+                            <button class="filter-btn">Performance</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3><i class="fas fa-tag"></i> Price Range</h3>
+                        <input type="range" min="0" max="1000" value="500" class="price-range" id="priceRange">
+                        <div class="price-values">
+                            <span>$0</span>
+                            <span>$1000</span>
+                        </div>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <strong>Selected: $<span id="priceValue">500</span></strong>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3><i class="fas fa-clock"></i> Duration</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active">Any</button>
+                            <button class="filter-btn">Quick Service</button>
+                            <button class="filter-btn">Half Day</button>
+                            <button class="filter-btn">Full Day</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3><i class="fas fa-calendar"></i> Availability</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">This Week</button>
+                            <button class="filter-btn">Next Week</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn">Apply Filters</button>
+                    <button class="btn" style="background: var(--accent); margin-left: 10px;">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="container">
+            <div class="services-header">
+                <h2>Our Premium Services <span style="color: var(--secondary);">(12)</span></h2>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <select class="sort-select">
+                        <option>Sort by: Popularity</option>
+                        <option>Sort by: Price Low to High</option>
+                        <option>Sort by: Price High to Low</option>
+                        <option>Sort by: Duration</option>
+                    </select>
+                    <div class="view-options">
+                        <button class="view-btn active"><i class="fas fa-th"></i></button>
+                        <button class="view-btn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-badge">Popular</div>
+                    <div class="service-image">
+                        <img src="service 1.webp" alt="Premium Oil Change">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">Premium Oil Change</h3>
+                        <p class="service-price">$49.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 45 min</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Maintenance</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-badge">Featured</div>
+                    <div class="service-image">
+                        <img src="service 2.jpg" alt="Brake Service">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">Brake System Service</h3>
+                        <p class="service-price">$129.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 2 hours</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Repair</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="service 3.jpg" alt="Tire Service">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">Tire Services</h3>
+                        <p class="service-price">$29.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 1 hour</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Maintenance</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-badge">New</div>
+                    <div class="service-image">
+                        <img src="service 4.webp" alt="Battery Service">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">Battery Replacement</h3>
+                        <p class="service-price">$89.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 30 min</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Repair</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-badge">Special</div>
+                    <div class="service-image">
+                        <img src="service 5.jpg" alt="AC Service">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">AC Service</h3>
+                        <p class="service-price">$79.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 1.5 hours</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Maintenance</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="service 6.jpg" alt="Car Detailing">
+                        <div class="service-actions">
+                            <button class="service-action-btn">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-calendar"></i>
+                            </button>
+                            <button class="service-action-btn">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="service-details">
+                        <h3 class="service-title">Premium Detailing</h3>
+                        <p class="service-price">$199.99</p>
+                        <div class="service-specs">
+                            <span class="service-spec"><i class="fas fa-clock"></i> 4 hours</span>
+                            <span class="service-spec"><i class="fas fa-wrench"></i> Detailing</span>
+                        </div>
+                        <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 style="text-align: center;">What Our Clients Say</h2>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 40px;">Don't just take our word for it - read testimonials from our satisfied customers</p>
+
+                <div class="testimonials-grid">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">The brake service was exceptional. My car feels brand new now. Highly recommend their services!</p>
+                        <div class="testimonial-author">
+                            <div class="author-image">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Smith">
+                            </div>
+                            <div class="author-info">
+                                <h4>John Smith</h4>
+                                <p>BMW Owner</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">I've been using their detailing service for years. They always make my car look showroom fresh!</p>
+                        <div class="testimonial-author">
+                            <div class="author-image">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson">
+                            </div>
+                            <div class="author-info">
+                                <h4>Sarah Johnson</h4>
+                                <p>Mercedes Owner</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Quick and professional oil change service. I was in and out in under 30 minutes. Will definitely come back.</p>
+                        <div class="testimonial-author">
+                            <div class="author-image">
+                                <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="Michael Brown">
+                            </div>
+                            <div class="author-info">
+                                <h4>Michael Brown</h4>
+                                <p>Audi Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="container">
+            <div class="cta-section">
+                <h2>Need a Custom Service?</h2>
+                <p>Contact us for any special requests or custom service packages tailored to your vehicle's needs.</p>
+                <a href="contact.html" class="btn">Contact Us</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About EliteAuto</h3>
+                    <p style="margin-bottom: 20px;">Premium automotive services and solutions for luxury vehicle owners who demand the best.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Oil Change</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Brake Service</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Tire Services</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Battery Replacement</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">AC Service</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="#">Car Detailing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-chevron-right"></i> <a href="index.html">Home</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="inventory.html">Inventory</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="services.html">Services</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="financing.html">Financing</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="about.html">About Us</a></li>
+                        <li><i class="fas fa-chevron-right"></i> <a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Beverly Hills, CA 90210</li>
+                        <li><i class="fas fa-phone"></i> +1 (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@eliteauto.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 7:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 EliteAuto. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--secondary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const mobileNavClose = document.querySelector('.mobile-nav-close');
+        const overlay = document.querySelector('.overlay');
+
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileNavClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        overlay.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Price Range Slider
+        const priceRange = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+
+        priceRange.addEventListener('input', () => {
+            priceValue.textContent = priceRange.value;
+        });
+
+        // Filter Buttons
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.parentElement.classList.contains('filter-options')) {
+                    btn.parentElement.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.toggle('active');
+                }
+            });
+        });
+
+        // View Options
+        const viewBtns = document.querySelectorAll('.view-btn');
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Service Action Buttons
+        const serviceActionBtns = document.querySelectorAll('.service-action-btn');
+        serviceActionBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (btn.querySelector('.fa-heart')) {
+                    btn.classList.toggle('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

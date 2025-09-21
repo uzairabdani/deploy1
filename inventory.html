@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | EliteAuto Premium Dealership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #e94560;
+            --accent: #0f3460;
+            --light: #f8f9fa;
+            --dark: #16213e;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .btn:hover {
+            background: #d43f57;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(26, 26, 46, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+        }
+
+        .nav-menu a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: white;
+            transition: var(--transition);
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .action-btn:hover {
+            color: var(--secondary);
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--secondary);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            z-index: 1002;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            font-size: 1.1rem;
+        }
+
+        .breadcrumb li {
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .breadcrumb li:not(:last-child):after {
+            content: '/';
+            margin-left: 20px;
+            color: var(--secondary);
+        }
+
+        .breadcrumb a {
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: white;
+        }
+
+        /* Filter Section */
+        .filters {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 50px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-group h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--light);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .price-range {
+            width: 100%;
+            margin-top: 10px;
+            -webkitappearance: none;
+            height: 5px;
+            background: var(--light);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .price-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+            cursor: pointer;
+        }
+
+        .price-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        /* Inventory Grid */
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sort-select {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn.active, .view-btn:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .car-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .car-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-actions {
+            opacity: 1;
+        }
+
+        .car-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .car-action-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .car-details {
+            padding: 25px;
+        }
+
+        .car-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .car-price {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .car-spec {
+            display: flex;
+            align-items: center;
+        }
+
+        .car-spec i {
+            margin-right: 8px;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 60px 0;
+            gap: 10px;
+        }
+
+        .page-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            z-index: 1001;
+            padding: 70px 30px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            left: 0;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 26px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .mobile-nav-close:hover {
+            color: var(--secondary);
+            background: rgba(0, 0, 0, 0.05);
+            transform: rotate(90deg);
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 20px;
+        }
+
+        .mobile-nav-menu a {
+            font-weight: 600;
+            font-size: 20px;
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .mobile-nav-menu a:hover {
+            color: var(--secondary);
+            padding-left: 15px;
+        }
+
+        .mobile-nav-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                background: var(--secondary);
+                color: white;
+                border-radius: 5px;
+                margin-left: 0;
+            }
+
+            .filter-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .inventory-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .header-actions {
+                position: relative;
+                z-index: 1002;
+            }
+
+            .action-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .badge {
+                width: 16px;
+                height: 16px;
+                font-size: 9px;
+            }
+
+            .page-header {
+                padding: 130px 0 60px;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 24px;
+            }
+            
+            .logo i {
+                font-size: 28px;
+            }
+            
+            .car-card {
+                margin: 0 10px;
+            }
+            
+            .mobile-nav {
+                width: 280px;
+            }
+            
+            .header-container {
+                padding: 12px 0;
+            }
+            
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .breadcrumb {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .breadcrumb li:after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-car-side"></i>
+                EliteAuto
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html" class="active">Inventory</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="financing.html">Financing</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="action-btn search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="action-btn wishlist-btn">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="action-btn cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge">2</span>
+                </button>
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <button class="mobile-nav-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="inventory.html" class="active">Inventory</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="financing.html">Financing</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-actions">
+            <button class="action-btn">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+        </div>
+    </div>
+    <div class="overlay"></div>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Vehicle Inventory</h1>
+            <ul class="breadcrumb">
+               
+            </ul>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="container">
+        <div class="filters">
+            <h2 style="margin-bottom: 30px; text-align: center;">Find Your Dream Car</h2>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <h3><i class="fas fa-car"></i> Vehicle Type</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Sedan</button>
+                        <button class="filter-btn">SUV</button>
+                        <button class="filter-btn">Coupe</button>
+                        <button class="filter-btn">Convertible</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3><i class="fas fa-tag"></i> Price Range</h3>
+                    <input type="range" min="0" max="150000" value="80000" class="price-range" id="priceRange">
+                    <div class="price-values">
+                        <span>$0</span>
+                        <span>$150,000</span>
+                    </div>
+                    <div style="text-align: center; margin-top: 10px;">
+                        <strong>Selected: $<span id="priceValue">80,000</span></strong>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3><i class="fas fa-cogs"></i> Transmission</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Automatic</button>
+                        <button class="filter-btn">Manual</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3><i class="fas fa-gas-pump"></i> Fuel Type</h3>
+                    <div class="filter-options">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Petrol</button>
+                        <button class="filter-btn">Diesel</button>
+                        <button class="filter-btn">Hybrid</button>
+                        <button class="filter-btn">Electric</button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn">Apply Filters</button>
+                <button class="btn" style="background: var(--accent); margin-left: 10px;">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section class="container">
+        <div class="inventory-header">
+            <h2>Available Vehicles <span style="color: var(--secondary);">(24)</span></h2>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <select class="sort-select">
+                    <option>Sort by: Newest</option>
+                    <option>Sort by: Price Low to High</option>
+                    <option>Sort by: Price High to Low</option>
+                    <option>Sort by: Year</option>
+                </select>
+                <div class="view-options">
+                    <button class="view-btn active"><i class="fas fa-th"></i></button>
+                    <button class="view-btn"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cars-grid">
+            <!-- Car 1 -->
+            <div class="car-card">
+                <div class="car-badge">New</div>
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="BMW 7 Series">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">BMW 7 Series</h3>
+                    <p class="car-price">$84,900</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2023</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 12,000 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Hybrid</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Car 2 -->
+            <div class="car-card">
+                <div class="car-badge">Featured</div>
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1742&q=80" alt="Porsche 911">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Porsche 911</h3>
+                    <p class="car-price">$120,500</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2023</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 8,500 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Premium</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Car 3 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Range Rover Sport">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Range Rover Sport</h3>
+                    <p class="car-price">$78,300</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2022</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 15,200 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Diesel</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Car 4 -->
+            <div class="car-card">
+                <div class="car-badge">Low Miles</div>
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Audi A7">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Audi A7</h3>
+                    <p class="car-price">$68,400</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2023</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 6,700 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Premium</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Car 5 -->
+            <div class="car-card">
+                <div class="car-badge">Just Added</div>
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Mercedes S-Class">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Mercedes S-Class</h3>
+                    <p class="car-price">$94,800</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2023</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 9,300 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Premium</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+
+            <!-- Car 6 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Tesla Model S">
+                    <div class="car-actions">
+                        <button class="car-action-btn">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                        <button class="car-action-btn">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Tesla Model S</h3>
+                    <p class="car-price">$89,990</p>
+                    <div class="car-specs">
+                        <span class="car-spec"><i class="fas fa-calendar-alt"></i> 2023</span>
+                        <span class="car-spec"><i class="fas fa-tachometer-alt"></i> 11,400 mi</span>
+                        <span class="car-spec"><i class="fas fa-gas-pump"></i> Electric</span>
+                        <span class="car-spec"><i class="fas fa-cogs"></i> Auto</span>
+                    </div>
+                    <a href="#" class="btn" style="width: 100%; text-align: center;">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1 -->
+                <div class="footer-column">
+                    <h3>EliteAuto</h3>
+                    <p>Your premier destination for luxury and premium vehicles. Experience the difference of exceptional service and quality.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="inventory.html"><i class="fas fa-chevron-right"></i> Inventory</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Financing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Premium City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@eliteauto.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 8:00 PM</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 -->
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on new arrivals, special offers, and exclusive events.</p>
+                    <form>
+                        <input type="email" placeholder="Your Email Address" style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 5px; border: none;">
+                        <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 EliteAuto. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const mobileNavClose = document.querySelector('.mobile-nav-close');
+        const overlay = document.querySelector('.overlay');
+        const priceRange = document.getElementById('priceRange');
+        const priceValue = document.getElementById('priceValue');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const pageBtns = document.querySelectorAll('.page-btn');
+
+        // Mobile Menu Toggle
+        menuToggle.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Close Mobile Menu
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileNavClose.addEventListener('click', closeMobileMenu);
+        overlay.addEventListener('click', closeMobileMenu);
+
+        // Price Range Slider
+        priceRange.addEventListener('input', () => {
+            const value = Number(priceRange.value).toLocaleString();
+            priceValue.textContent = value;
+        });
+
+        // Filter Buttons
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons in the same group
+                const parent = btn.closest('.filter-options');
+                if (parent) {
+                    const siblings = parent.querySelectorAll('.filter-btn');
+                    siblings.forEach(sibling => sibling.classList.remove('active'));
+                }
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+            });
+        });
+
+        // View Options
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Here you would toggle between grid and list view
+                const carsGrid = document.querySelector('.cars-grid');
+                if (btn.querySelector('i').classList.contains('fa-list')) {
+                    carsGrid.style.gridTemplateColumns = '1fr';
+                } else {
+                    carsGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
+                }
+            });
+        });
+
+        // Pagination
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pageBtns.forEach(b => b.classList.remove('active'));
+                
+                if (!btn.querySelector('i')) {
+                    btn.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Format initial price value
+            const value = Number(priceRange.value).toLocaleString();
+            priceValue.textContent = value;
+        });
+    </script>
+</body>
+</html>
